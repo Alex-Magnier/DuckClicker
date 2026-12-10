@@ -1,79 +1,138 @@
-header{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 25vh;
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap");
+
+:root {
+  --bg-main: #18181b;
+  --bg-surface: #27272a;
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #facc15;
+  --accent-hover: #fde047;
+  --accent-disabled: rgba(250, 204, 21, 0.25);
+  --text-on-accent: #18181b;
+
+  --font-main: "Fredoka", system-ui, -apple-system, sans-serif;
 }
 
-hr{
-    width: 15vw;
-    height: 2px;
-    background-color: #9657C8;
-    border: none;
-    opacity: 1;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-main{
-    width: 100vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 75vh;
-    flex-direction: column;
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  overflow: hidden;
+  min-height: 100vh;
 }
 
-img{
-    width: 25%;
+header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 22vh;
+  gap: 10px;
 }
 
-img:hover{
-    cursor: pointer
+hr {
+  width: 15vw;
+  height: 3px;
+  background-color: var(--accent);
+  border: none;
+  border-radius: 2px;
 }
 
-.duck{
-    height: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.puissance{
-    height: 25%;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
+main {
+  width: 100vw;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  height: 78vh;
+  flex-direction: column;
+  padding-top: 2vh;
+  gap: 50px;
 }
 
-button.active{
-    background-color: #9657C8;
-    border-radius: 5px;
-    border: 2px solid #9657C8;
-    padding: 10px;
-    color: #FFF;
-    font-weight: bold;
+.duck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-button.active:hover{
-    background-color: #FFF;
-    border: 2px solid #9657C8;
-    color: #9657C8;
 
+img {
+  width: 240px;
+  max-width: 55vw;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.1s ease,
+    filter 0.2s ease;
 }
-button.inactive{
-    background-color: #9557c84d;
-    border-radius: 5px;
-    border: 2px solid #9557c84d;
-    padding: 10px;
-    cursor: not-allowed;
-    color: #FFF;
-    font-weight: bold;
+
+img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 15px rgba(250, 204, 21, 0.3));
 }
-.price{
-    padding: 0;
-    margin: 0;
+
+img:active {
+  transform: scale(0.95);
 }
-.points, .power-value{
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #9657C8;
+
+.puissance {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+button {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 12px 24px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+button.active {
+  background-color: var(--accent);
+  border: 2px solid var(--accent);
+  color: var(--text-on-accent);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.2);
+}
+
+button.active:hover {
+  background-color: transparent;
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+button.inactive {
+  background-color: var(--accent-disabled);
+  border: 2px solid transparent;
+  cursor: not-allowed;
+  color: var(--text-muted);
+}
+
+.price {
+  padding: 0;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.points,
+.power-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+p {
+  text-align: center;
 }
