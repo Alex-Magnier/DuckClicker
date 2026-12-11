@@ -14,12 +14,6 @@ let levelUpNumber = 0;
 let priceUpgrade = 10;
 let priceBread = 20;
 
-spanPoints.textContent = points;
-spanPower.textContent = clickPower;
-button.textContent = `Augmenter la puissance : ${priceUpgrade}`;
-btnBread.textContent = `Miettes de Pain : ${priceBread}`;
-toggleButton();
-
 function clickDuck() {
   points += clickPower;
   spanPoints.textContent = points;
@@ -28,6 +22,7 @@ function clickDuck() {
     console.error("Erreur de lecture audio :", err);
   });
   toggleButton();
+  save();
 }
 
 function levelUp() {
@@ -45,12 +40,12 @@ function levelUp() {
     spanPower.textContent = clickPower;
     button.textContent = `Augmenter la puissance : ${priceUpgrade}`;
     toggleButton();
+    save();
   } else {
     console.log("pas assez de points");
   }
 }
 
-// Ta logique exacte, réutilisable pour n'importe quel bouton et prix
 function updateButtonState(btn, price) {
   if (points < price) {
     btn.disabled = true;
@@ -63,7 +58,6 @@ function updateButtonState(btn, price) {
   }
 }
 
-// Tu listes simplement tes boutons ici
 function toggleButton() {
   updateButtonState(button, priceUpgrade);
   updateButtonState(btnBread, priceBread);
@@ -112,6 +106,7 @@ function miettesPain() {
     spanPoints.textContent = points;
     btnBread.textContent = `Miettes de Pain : ${priceBread}`;
     toggleButton();
+    save();
   }
 }
 
@@ -125,6 +120,7 @@ setInterval(() => {
     spanPoints.textContent = points;
     toggleButton();
     placerAleatoirement();
+    save();
   }
 }, 10000);
 
@@ -190,6 +186,7 @@ function buying(index) {
 
   if (item.bought) {
     image.src = item.img;
+    save();
     return;
   }
 
@@ -209,4 +206,49 @@ function buying(index) {
 
   spanPoints.textContent = points;
   toggleButton();
+  save();
 }
+
+function save() {
+  const data = {
+    points: points,
+    clickPower: clickPower,
+    levelUpNumber: levelUpNumber,
+    priceUpgrade: priceUpgrade,
+    breadLevel: breadLevel,
+    priceBread: priceBread,
+    skin: image.src,
+    shopItems: shopItems,
+  };
+  localStorage.setItem("duckSave", JSON.stringify(data));
+}
+
+function load() {
+  const data = JSON.parse(localStorage.getItem("duckSave"));
+  if (!data) return;
+
+  points = data.points;
+  clickPower = data.clickPower;
+  levelUpNumber = data.levelUpNumber;
+  priceUpgrade = data.priceUpgrade;
+  breadLevel = data.breadLevel;
+  priceBread = data.priceBread;
+
+  image.src = data.skin;
+
+  data.shopItems.forEach((item, index) => {
+    if (item.bought) {
+      shopItems[index].bought = true;
+      shopCards[index].querySelector(".shop-price").textContent = "Équipé";
+      shopCards[index].classList.add("bought");
+    }
+  });
+}
+
+load();
+
+spanPoints.textContent = points;
+spanPower.textContent = clickPower;
+button.textContent = `Augmenter la puissance : ${priceUpgrade}`;
+btnBread.textContent = `Miettes de Pain : ${priceBread}`;
+toggleButton();
