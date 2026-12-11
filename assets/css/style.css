@@ -62,7 +62,7 @@ main {
 }
 
 img {
-  width: 240px;
+  width: 40%;
   max-width: 55vw;
   cursor: pointer;
   user-select: none;
@@ -135,4 +135,108 @@ button.inactive {
 
 p {
   text-align: center;
+}
+
+#one-more {
+  position: fixed;
+  pointer-events: none;
+  color: var(--accent);
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-family: var(--font-main);
+}
+
+.panel {
+  width: 35%;
+  height: 100vh;
+  z-index: 1000;
+  top: 0;
+  right: 0;
+  position: fixed;
+  background-color: var(--bg-surface);
+  border-left: solid 3px var(--accent);
+  padding: 100px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+  transition:
+    transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.35s ease,
+    visibility 0.35s;
+}
+
+.panel.hidden {
+  opacity: 0;
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#burgerBtn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1001;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent);
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+#burgerBtn img {
+  width: 28px;
+}
+
+.panel div {
+  display: flex;
+  justify-content: center;
+  gap: 10%;
+}
+
+.btn-panel {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 2px solid var(--text-muted);
+}
+
+.btn-panel:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-panel.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.btn-panel.active:hover {
+  background-color: var(--accent-hover);
+  color: var(--text-on-accent);
+  transform: none;
+}
+
+.upgrade-section,
+.shop-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px;
+  gap: 25px;
+}
+
+#upgrade-btn {
+  width: 100%;
+}
+
+.hidden,
+.upgrade-section.hidden,
+.shop-section.hidden {
+  display: none;
 }
