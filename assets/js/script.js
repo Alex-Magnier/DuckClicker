@@ -2,21 +2,31 @@ const spanPoints = document.querySelector("span.points");
 const spanPower = document.querySelector("span.power-value");
 const pPrice = document.querySelector("p.price");
 const image = document.querySelector(".duck img");
-const button = document.querySelector("#upgrade-btn");
+const button = document.querySelector("#upgrade-btn-power");
+const btnBread = document.querySelector("#upgrade-btn-bread");
+const duckSound = new Audio("./assets/audio/duck.mp3");
+const breadSound = new Audio("./assets/audio/bread.mp3");
+const buySound = new Audio("./assets/audio/buy.mp3");
 
 let points = 0;
 let clickPower = 1;
 let levelUpNumber = 0;
 let priceUpgrade = 10;
+let priceBread = 20;
 
 spanPoints.textContent = points;
 spanPower.textContent = clickPower;
 button.textContent = `Augmenter la puissance : ${priceUpgrade}`;
+btnBread.textContent = `Miettes de Pain : ${priceBread}`;
 toggleButton();
 
 function clickDuck() {
   points += clickPower;
   spanPoints.textContent = points;
+  duckSound.currentTime = 0;
+  duckSound.play().catch((err) => {
+    console.error("Erreur de lecture audio :", err);
+  });
   toggleButton();
 }
 
@@ -26,6 +36,10 @@ function levelUp() {
     levelUpNumber += 1;
     clickPower = 1 + levelUpNumber;
     priceUpgrade = Math.floor(15 + levelUpNumber ** 2.15 * 4);
+    buySound.currentTime = 0;
+    buySound.play().catch((err) => {
+      console.error("Erreur de lecture audio :", err);
+    });
 
     spanPoints.textContent = points;
     spanPower.textContent = clickPower;
@@ -36,16 +50,23 @@ function levelUp() {
   }
 }
 
-function toggleButton() {
-  if (points < priceUpgrade) {
-    button.disabled = true;
-    button.classList.remove("active");
-    button.classList.add("inactive");
+// Ta logique exacte, réutilisable pour n'importe quel bouton et prix
+function updateButtonState(btn, price) {
+  if (points < price) {
+    btn.disabled = true;
+    btn.classList.remove("active");
+    btn.classList.add("inactive");
   } else {
-    button.disabled = false;
-    button.classList.remove("inactive");
-    button.classList.add("active");
+    btn.disabled = false;
+    btn.classList.remove("inactive");
+    btn.classList.add("active");
   }
+}
+
+// Tu listes simplement tes boutons ici
+function toggleButton() {
+  updateButtonState(button, priceUpgrade);
+  updateButtonState(btnBread, priceBread);
 }
 
 image.addEventListener("click", (event) => {
@@ -68,19 +89,52 @@ function placerAleatoirement() {
 
   oneMore.style.left = `${x}px`;
   oneMore.style.top = `${y}px`;
+  oneMore.textContent = `+${breadLevel}`;
+
+  oneMore.classList.remove("animate");
+  void oneMore.offsetWidth;
+  oneMore.classList.add("animate");
 }
 
 // Ajout de +1 aux points toutes les secondes
+let breadLevel = 0;
+
+function miettesPain() {
+  if (points >= priceBread) {
+    points -= priceBread;
+    breadLevel += 1;
+    priceBread = Math.floor(20 + breadLevel ** 2.15);
+    buySound.currentTime = 0;
+    buySound.play().catch((err) => {
+      console.error("Erreur de lecture audio :", err);
+    });
+
+    spanPoints.textContent = points;
+    btnBread.textContent = `Miettes de Pain : ${priceBread}`;
+    toggleButton();
+  }
+}
+
 setInterval(() => {
-  points++;
-  spanPoints.textContent = points;
-  toggleButton();
-  placerAleatoirement();
-}, 1000);
+  if (breadLevel > 0) {
+    points += breadLevel;
+    breadSound.currentTime = 0;
+    breadSound.play().catch((err) => {
+      console.error("Erreur de lecture audio :", err);
+    });
+    spanPoints.textContent = points;
+    toggleButton();
+    placerAleatoirement();
+  }
+}, 10000);
+
+btnBread.addEventListener("click", () => {
+  miettesPain();
+});
 
 // Menu amélioration (Apparition)
 
-const burgerBtn = document.getElementById("burgerBtn");
+const burgerBtn = document.querySelector("#burgerBtn");
 const panel = document.querySelector(".panel");
 const burgerIcon = burgerBtn.querySelector("img");
 
@@ -113,3 +167,46 @@ upgradeSectionBtn.addEventListener("click", () => {
   upgradeSectionBtn.classList.add("active");
   shopSectionBtn.classList.remove("active");
 });
+
+const shopItems = [
+  { price: 2500, img: "./assets/img/canard.png", bought: false },
+  { price: 15000, img: "./assets/img/canard1.png", bought: false },
+  { price: 50000, img: "./assets/img/canard2.png", bought: false },
+  { price: 100000, img: "./assets/img/canard3.png", bought: false },
+];
+
+const shopCards = document.querySelectorAll(".shop-item");
+
+shopCards.forEach((card, index) => {
+  const priceItem = card.querySelector(".shop-price");
+  priceItem.textContent = shopItems[index].price;
+  card.addEventListener("click", () => buying(index));
+});
+
+function buying(index) {
+  const item = shopItems[index];
+  const card = shopCards[index];
+  const priceItem = card.querySelector(".shop-price");
+
+  if (item.bought) {
+    image.src = item.img;
+    return;
+  }
+
+  if (points < item.price) {
+    console.log("Pas assez de canetons !");
+    return;
+  }
+
+  points -= item.price;
+  item.bought = true;
+  image.src = item.img;
+  priceItem.textContent = "Équipé";
+  card.classList.add("bought");
+
+  buySound.currentTime = 0;
+  buySound.play().catch((err) => console.error("Erreur audio :", err));
+
+  spanPoints.textContent = points;
+  toggleButton();
+}

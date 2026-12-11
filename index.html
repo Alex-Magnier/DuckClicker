@@ -11,7 +11,7 @@
     <header>
       <h1>Duck Clicker</h1>
       <hr />
-      <p>Cliquez sur le cannard</p>
+      <p>Cliquez sur le canard</p>
       <p>Vos cannetons actuelle : <span class="points"></span></p>
       <p>Puissance actuelle : <span class="power-value"></span></p>
     </header>
@@ -44,13 +44,34 @@
         </div>
 
         <section class="upgrade-section active">
-          <button id="upgrade-btn">
+          <button class="upgrade-btn" id="upgrade-btn-power">
             Augmenter la puissance :
             <p class="price"></p>
           </button>
+          <button class="upgrade-btn" id="upgrade-btn-bread">
+            Miettes de Pain :
+            <p class="price-bread"></p>
+          </button>
         </section>
 
-        <div class="shop-section"></div>
+        <section class="shop-section hidden">
+          <div class="shop-item">
+            <img src="./assets/img/canard.png" alt="Canard Classique" />
+            <p class="shop-price"></p>
+          </div>
+          <div class="shop-item">
+            <img src="./assets/img/canard1.png" alt="Canard 1" />
+            <p class="shop-price"></p>
+          </div>
+          <div class="shop-item">
+            <img src="./assets/img/canard2.png" alt="Canard 2" />
+            <p class="shop-price"></p>
+          </div>
+          <div class="shop-item">
+            <img src="./assets/img/canard3.png" alt="Canard 3" />
+            <p class="shop-price"></p>
+          </div>
+        </section>
       </section>
     </main>
   </body>

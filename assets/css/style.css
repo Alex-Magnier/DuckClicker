@@ -144,6 +144,26 @@ p {
   font-size: 1.8rem;
   font-weight: 700;
   font-family: var(--font-main);
+  opacity: 0; /* Caché par défaut */
+}
+
+#one-more.animate {
+  animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(1);
+  }
 }
 
 .panel {
@@ -231,7 +251,7 @@ p {
   gap: 25px;
 }
 
-#upgrade-btn {
+.upgrade-btn {
   width: 100%;
 }
 
@@ -239,4 +259,48 @@ p {
 .upgrade-section.hidden,
 .shop-section.hidden {
   display: none;
+}
+
+.shop-section {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+}
+
+.shop-section div {
+  width: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shop-section div img {
+  width: 80%;
+}
+
+.shop-item {
+  width: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background-color: var(--bg-main);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.shop-item.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.shop-item.available {
+  border-color: var(--accent);
+}
+
+.shop-item.bought {
+  border-color: #22c55e;
+  opacity: 1;
 }
