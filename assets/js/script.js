@@ -7,12 +7,29 @@ const btnBread = document.querySelector("#upgrade-btn-bread");
 const duckSound = new Audio("./assets/audio/duck.mp3");
 const breadSound = new Audio("./assets/audio/bread.mp3");
 const buySound = new Audio("./assets/audio/buy.mp3");
-
 let points = 0;
 let clickPower = 1;
 let levelUpNumber = 0;
 let priceUpgrade = 10;
 let priceBread = 20;
+const oneMore = document.querySelector("#one-more");
+let breadLevel = 0;
+const zoneText1 = document.getElementById("text-zone1");
+const zoneText2 = document.getElementById("text-zone2");
+const burgerBtn = document.querySelector("#burgerBtn");
+const panel = document.querySelector(".panel");
+const burgerIcon = burgerBtn.querySelector("img");
+const upgradeSectionBtn = document.querySelector("#upgrade-section-btn");
+const upgradeSection = document.querySelector(".upgrade-section");
+const shopSectionBtn = document.querySelector("#shop-section-btn");
+const shopSection = document.querySelector(".shop-section");
+const shopItems = [
+  { price: 2500, img: "./assets/img/canard.png", bought: false },
+  { price: 15000, img: "./assets/img/canard1.png", bought: false },
+  { price: 50000, img: "./assets/img/canard2.png", bought: false },
+  { price: 100000, img: "./assets/img/canard3.png", bought: false },
+];
+const shopCards = document.querySelectorAll(".shop-item");
 
 function clickDuck() {
   points += clickPower;
@@ -25,6 +42,7 @@ function clickDuck() {
   save();
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function levelUp() {
   if (points >= priceUpgrade) {
     points -= priceUpgrade;
@@ -45,6 +63,17 @@ function levelUp() {
     console.log("pas assez de points");
   }
 }
+
+// Pour le bouton puissance
+button.addEventListener("mouseenter", () => {
+  zoneText2.textContent = `Vous récoltez maintenant ${clickPower} cannetons/clics`;
+});
+
+// Quand la souris quitte le bouton
+button.addEventListener("mouseleave", () => {
+  zoneText2.textContent = ""; // On vide le texte
+});
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function updateButtonState(btn, price) {
   if (points < price) {
@@ -71,9 +100,8 @@ button.addEventListener("click", (event) => {
   levelUp();
 });
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Affiche +1 a un endroit random sur l'ecran
-const oneMore = document.querySelector("#one-more");
-
 function placerAleatoirement() {
   const maxX = window.innerWidth - oneMore.offsetWidth;
   const maxY = window.innerHeight - oneMore.offsetHeight;
@@ -91,8 +119,6 @@ function placerAleatoirement() {
 }
 
 // Ajout de +1 aux points toutes les secondes
-let breadLevel = 0;
-
 function miettesPain() {
   if (points >= priceBread) {
     points -= priceBread;
@@ -128,12 +154,19 @@ btnBread.addEventListener("click", () => {
   miettesPain();
 });
 
+// Pour le bouton miette de pain
+btnBread.addEventListener("mouseenter", () => {
+  zoneText1.textContent = `Une grand mére jette des miettes de pain : ${oneMore.textContent} toute les 10 sec`;
+});
+
+// Quand la souris quitte le bouton
+btnBread.addEventListener("mouseleave", () => {
+  zoneText1.textContent = ""; // On vide le texte
+});
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Menu amélioration (Apparition)
-
-const burgerBtn = document.querySelector("#burgerBtn");
-const panel = document.querySelector(".panel");
-const burgerIcon = burgerBtn.querySelector("img");
-
 burgerBtn.addEventListener("click", function () {
   panel.classList.toggle("hidden");
 
@@ -145,11 +178,6 @@ burgerBtn.addEventListener("click", function () {
 });
 
 // Permet de faire les cliques et animations du menu amélioration et boutique
-const upgradeSectionBtn = document.querySelector("#upgrade-section-btn");
-const upgradeSection = document.querySelector(".upgrade-section");
-const shopSectionBtn = document.querySelector("#shop-section-btn");
-const shopSection = document.querySelector(".shop-section");
-
 shopSectionBtn.addEventListener("click", () => {
   shopSection.classList.remove("hidden");
   upgradeSection.classList.add("hidden");
@@ -163,16 +191,9 @@ upgradeSectionBtn.addEventListener("click", () => {
   upgradeSectionBtn.classList.add("active");
   shopSectionBtn.classList.remove("active");
 });
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-const shopItems = [
-  { price: 2500, img: "./assets/img/canard.png", bought: false },
-  { price: 15000, img: "./assets/img/canard1.png", bought: false },
-  { price: 50000, img: "./assets/img/canard2.png", bought: false },
-  { price: 100000, img: "./assets/img/canard3.png", bought: false },
-];
-
-const shopCards = document.querySelectorAll(".shop-item");
-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 shopCards.forEach((card, index) => {
   const priceItem = card.querySelector(".shop-price");
   priceItem.textContent = shopItems[index].price;
@@ -208,7 +229,9 @@ function buying(index) {
   toggleButton();
   save();
 }
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function save() {
   const data = {
     points: points,
@@ -252,3 +275,4 @@ spanPower.textContent = clickPower;
 button.textContent = `Augmenter la puissance : ${priceUpgrade}`;
 btnBread.textContent = `Miettes de Pain : ${priceBread}`;
 toggleButton();
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
