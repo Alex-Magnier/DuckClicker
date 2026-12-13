@@ -314,4 +314,4 @@ bonusBread.addEventListener("click", () => {
 });
 
 // Toutes les 5 minutes (300 000 ms)
-setInterval(lancerPain, 300000);
+setInterval(lancerPain, 3000);
