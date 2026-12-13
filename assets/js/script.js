@@ -30,9 +30,11 @@ const shopItems = [
   { price: 100000, img: "./assets/img/canard3.png", bought: false },
 ];
 const shopCards = document.querySelectorAll(".shop-item");
+let multiplicateur = 1;
+const bonusTimer = document.querySelector("#bonus-timer");
 
 function clickDuck() {
-  points += clickPower;
+  points += clickPower * multiplicateur;
   spanPoints.textContent = points;
   duckSound.currentTime = 0;
   duckSound.play().catch((err) => {
@@ -55,7 +57,7 @@ function levelUp() {
     });
 
     spanPoints.textContent = points;
-    spanPower.textContent = clickPower;
+    spanPower.textContent = clickPower * multiplicateur;
     button.textContent = `Augmenter la puissance : ${priceUpgrade}`;
     toggleButton();
     save();
@@ -64,14 +66,12 @@ function levelUp() {
   }
 }
 
-// Pour le bouton puissance
 button.addEventListener("mouseenter", () => {
   zoneText2.textContent = `Vous récoltez maintenant ${clickPower} cannetons/clics`;
 });
 
-// Quand la souris quitte le bouton
 button.addEventListener("mouseleave", () => {
-  zoneText2.textContent = ""; // On vide le texte
+  zoneText2.textContent = "";
 });
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -101,7 +101,6 @@ button.addEventListener("click", (event) => {
 });
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Affiche +1 a un endroit random sur l'ecran
 function placerAleatoirement() {
   const maxX = window.innerWidth - oneMore.offsetWidth;
   const maxY = window.innerHeight - oneMore.offsetHeight;
@@ -118,7 +117,6 @@ function placerAleatoirement() {
   oneMore.classList.add("animate");
 }
 
-// Ajout de +1 aux points toutes les secondes
 function miettesPain() {
   if (points >= priceBread) {
     points -= priceBread;
@@ -148,25 +146,22 @@ setInterval(() => {
     placerAleatoirement();
     save();
   }
-}, 10000);
+}, 6000);
 
 btnBread.addEventListener("click", () => {
   miettesPain();
 });
 
-// Pour le bouton miette de pain
 btnBread.addEventListener("mouseenter", () => {
-  zoneText1.textContent = `Une grand mère jette des miettes de pain : ${oneMore.textContent} toute les 10 sec`;
+  zoneText1.textContent = `Une grand mère jette des miettes de pain : ${oneMore.textContent} toute les 6 sec`;
 });
 
-// Quand la souris quitte le bouton
 btnBread.addEventListener("mouseleave", () => {
-  zoneText1.textContent = ""; // On vide le texte
+  zoneText1.textContent = "";
 });
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Menu amélioration (Apparition)
 burgerBtn.addEventListener("click", function () {
   panel.classList.toggle("hidden");
 
@@ -177,7 +172,6 @@ burgerBtn.addEventListener("click", function () {
   }
 });
 
-// Permet de faire les cliques et animations du menu amélioration et boutique
 shopSectionBtn.addEventListener("click", () => {
   shopSection.classList.remove("hidden");
   upgradeSection.classList.add("hidden");
@@ -276,3 +270,48 @@ button.textContent = `Augmenter la puissance : ${priceUpgrade}`;
 btnBread.textContent = `Miettes de Pain : ${priceBread}`;
 toggleButton();
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+const bonusBread = document.querySelector("#bonus-bread");
+
+function lancerPain() {
+  bonusBread.style.transition = "none";
+  bonusBread.style.left = Math.random() * (window.innerWidth - 80) + "px";
+  bonusBread.style.top = Math.random() * (window.innerHeight - 80) + "px";
+  bonusBread.classList.remove("hidden");
+
+  setTimeout(() => {
+    bonusBread.style.transition = "left 10s linear, top 10s linear";
+    bonusBread.style.left = Math.random() * (window.innerWidth - 80) + "px";
+    bonusBread.style.top = Math.random() * (window.innerHeight - 80) + "px";
+  }, 50);
+
+  setTimeout(() => {
+    bonusBread.classList.add("hidden");
+  }, 10000);
+}
+
+// Clic = clics x2 pendant 30s avec timer
+bonusBread.addEventListener("click", () => {
+  multiplicateur = 2;
+  spanPower.textContent = clickPower * multiplicateur;
+  bonusBread.classList.add("hidden");
+
+  let tempsRestant = 25;
+  bonusTimer.textContent = `Bonus x2 : ${tempsRestant}s`;
+  bonusTimer.classList.remove("hidden");
+
+  const chrono = setInterval(() => {
+    tempsRestant--;
+    bonusTimer.textContent = `Bonus x2 : ${tempsRestant}s`;
+
+    if (tempsRestant <= 0) {
+      clearInterval(chrono);
+      multiplicateur = 1;
+      spanPower.textContent = clickPower;
+      bonusTimer.classList.add("hidden");
+    }
+  }, 1000);
+});
+
+// Toutes les 5 minutes (300 000 ms)
+setInterval(lancerPain, 300000);
