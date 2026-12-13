@@ -33,7 +33,7 @@ header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 22vh;
+  height: 25vh;
   gap: 10px;
 }
 
@@ -307,6 +307,20 @@ p {
 .shop-item.bought {
   border-color: #22c55e;
   opacity: 1;
+}
+
+#bonus-bread {
+  position: fixed;
+  width: 80px;
+  transition:
+    left 10s linear,
+    top 10s linear;
+}
+
+#bonus-timer {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.2rem;
 }
 
 @media (max-width: 1024px) {
