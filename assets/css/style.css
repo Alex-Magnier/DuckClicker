@@ -145,7 +145,7 @@ p {
   font-size: 1.8rem;
   font-weight: 700;
   font-family: var(--font-main);
-  opacity: 0; /* Caché par défaut */
+  opacity: 0;
 }
 
 #one-more.animate {
@@ -183,6 +183,7 @@ p {
   opacity: 1;
   transform: translateX(0);
   visibility: visible;
+  overflow-y: auto;
   transition:
     transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
     opacity 0.35s ease,
@@ -266,6 +267,8 @@ p {
   display: flex;
   flex-wrap: wrap;
   flex-direction: row;
+  justify-content: center;
+  gap: 15px;
 }
 
 .shop-section div {
@@ -304,4 +307,62 @@ p {
 .shop-item.bought {
   border-color: #22c55e;
   opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .panel {
+    width: 55%;
+  }
+
+  .duck img {
+    width: 50%;
+  }
+
+  hr {
+    width: 25vw;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    height: 100dvh;
+  }
+
+  hr {
+    width: 40vw;
+  }
+
+  main {
+    height: 80vh;
+    gap: 30px;
+    justify-content: center;
+    padding-top: 0;
+  }
+
+  .duck img {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .points,
+  .power-value {
+    font-size: 1.5rem;
+  }
+
+  #burgerBtn {
+    top: 16px;
+    right: 16px;
+    padding: 8px;
+  }
+
+  .panel {
+    width: 100%;
+    border-left: none;
+    padding: 80px 20px 30px;
+  }
+
+  .btn-panel {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
 }
