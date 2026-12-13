@@ -156,7 +156,7 @@ btnBread.addEventListener("click", () => {
 
 // Pour le bouton miette de pain
 btnBread.addEventListener("mouseenter", () => {
-  zoneText1.textContent = `Une grand mére jette des miettes de pain : ${oneMore.textContent} toute les 10 sec`;
+  zoneText1.textContent = `Une grand mère jette des miettes de pain : ${oneMore.textContent} toute les 10 sec`;
 });
 
 // Quand la souris quitte le bouton
